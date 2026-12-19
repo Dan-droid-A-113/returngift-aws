@@ -1,0 +1,64 @@
+:root {
+  --bg: #fbf7f1;
+  --paper: #ffffff;
+  --ink: #2b2118;
+  --muted: #7a6a5c;
+  --line: #eadfd2;
+  --maroon: #8a1c2b;
+  --maroon-dark: #6b1421;
+  --gold: #c8952e;
+  --gold-soft: #fbf1dc;
+  --green-soft: #e8f5ec;
+  --green: #2f7a4b;
+  --amber-soft: #fff4d6;
+  --amber: #a86b00;
+  --radius: 14px;
+  --font: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+  --display: "Fraunces", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; }
+
+/* ---------- function themes ---------- */
+:root { --garland2: #e07a2e; --hero-glow: #f6e3c0; }
+html[data-theme="haldi"] {
+  --bg: #fffaeb; --maroon: #a14b05; --maroon-dark: #7c3a04; --gold: #e3a008;
+  --gold-soft: #fff1c2; --line: #f1e2b8; --garland2: #f97316; --hero-glow: #ffe48a;
+}
+html[data-theme="naming"] {
+  --bg: #fdf7fa; --maroon: #a3245e; --maroon-dark: #831d4c; --gold: #d98bb0;
+  --gold-soft: #fbe7f1; --line: #f1dbe6; --garland2: #9d8bd8; --hero-glow: #f7d4e6;
+}
+html[data-theme="housewarming"] {
+  --bg: #f6faf2; --maroon: #2f6b2a; --maroon-dark: #245321; --gold: #c4892a;
+  --gold-soft: #eef6df; --line: #dde9cf; --garland2: #6aa84f; --hero-glow: #d8ecc2;
+}
+html[data-theme="birthday"] {
+  --bg: #f7f8fd; --maroon: #3b47a8; --maroon-dark: #2f3a8c; --gold: #e0a030;
+  --gold-soft: #e9ecfb; --line: #dfe3f5; --garland2: #e0679a; --hero-glow: #dbe0fb;
+}
+body, .card, .stat, button, input { transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+html[data-theme="engagement"] {
+  --bg: #fdf6f8; --maroon: #b0305a; --maroon-dark: #8f2448; --gold: #c8952e;
+  --gold-soft: #fbe6ee; --line: #f2dbe3; --garland2: #e75480; --hero-glow: #f9d3df;
+}
+html[data-theme="babyshower"] {
+  --bg: #f7f6fd; --maroon: #6b4fb0; --maroon-dark: #563f93; --gold: #e6a95a;
+  --gold-soft: #efeafb; --line: #e3ddf4; --garland2: #f4a6c8; --hero-glow: #e2d9fa;
+}
+html[data-theme="anniversary"] {
+  --bg: #fcf6f4; --maroon: #9b2335; --maroon-dark: #7d1c2b; --gold: #c8952e;
+  --gold-soft: #f8e9e2; --line: #efddd5; --garland2: #c8952e; --hero-glow: #f3d9cf;
+}
