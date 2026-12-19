@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: ReturnGift backend - Lambda + HTTP API + S3 + DynamoDB + Bedrock
+
+Parameters:
+  ModelId:
+    Type: String
+    Default: au.anthropic.claude-sonnet-4-5-20250929-v1:0
+    Description: Bedrock model or inference profile ID (must be enabled for your account)
+
+Resources:
+  PagesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  EntriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: eventId, AttributeType: S }
+        - { AttributeName: entryId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: eventId, KeyType: HASH }
+        - { AttributeName: entryId, KeyType: RANGE }
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowHeaders: ["*"]
+        AllowMethods: [GET, POST, PUT, DELETE, OPTIONS]
+
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: returngift-api
+      CodeUri: ../backend/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 60
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref EntriesTable
+          BUCKET_NAME: !Ref PagesBucket
+          MODEL_ID: !Ref ModelId
+      Policies:
+        - S3CrudPolicy: { BucketName: !Ref PagesBucket }
+        - DynamoDBCrudPolicy: { TableName: !Ref EntriesTable }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource: "*"
+      Events:
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /{proxy+}
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Description: Put this in frontend VITE_API_URL
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
+  BucketName:
+    Value: !Ref PagesBucket
+  TableName:
+    Value: !Ref EntriesTable
